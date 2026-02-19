@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Especial | Aniversário</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;700&family=Parisienne&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-wine: #6A0505; /* Vermelho Vinho */
+            --secondary-gold: #B8860B; /* Dourado */
+            --text-light: #fdfdfd;
+            --bg-dark: #220000; /* Fundo mais escuro para contraste */
+            --accent-pink: #D8BFD8; /* Rosa suave para detalhes */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden; /* Para o background animado */
+            position: relative;
+        }
+
+        /* ✨ Fundo Animado com Flores e Partículas ✨ */
+        .background-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .petal {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatPetal 15s infinite ease-in-out;
+        }
+        .petal:nth-child(1) { width: 40px; height: 40px; top: 10%; left: 10%; animation-delay: 0s; }
+        .petal:nth-child(2) { width: 60px; height: 60px; top: 20%; left: 80%; animation-delay: 3s; }
+        .petal:nth-child(3) { width: 30px; height: 30px; top: 50%; left: 30%; animation-delay: 6s; }
+        .petal:nth-child(4) { width: 50px; height: 50px; top: 70%; left: 60%; animation-delay: 9s; }
+        .petal:nth-child(5) { width: 45px; height: 45px; top: 85%; left: 5%; animation-delay: 12s; }
+        .petal:nth-child(6) { width: 55px; height: 55px; top: 30%; left: 45%; animation-delay: 15s; }
+
+        @keyframes floatPetal {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+        }
+
+        /* Container Principal com Efeito Glassmorphism Feminino */
+        .main-container {
+            width: 90%;
+            max-width: 420px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            position: relative;
+            overflow: hidden; /* Para os brilhos internos */
+            animation: fadeInScale 1s ease forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Detalhe de brilho animado no canto */
+        .corner-glow {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--secondary-gold) 0%, transparent 60%);
+            filter: blur(30px);
+            opacity: 0.3;
+            animation: glowRotate 10s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .corner-glow.top-left { top: -20px; left: -20px; }
+        .corner-glow.bottom-right { bottom: -20px; right: -20px; animation-delay: 2s; }
+
+        @keyframes glowRotate {
+            0% { transform: rotate(0deg) scale(0.8); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(0.8); }
+        }
+
+        /* Título Principal */
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.8rem;
+            color: var(--secondary-gold);
+            text-shadow: 0 0 15px rgba(255,215,0,0.3);
+            margin: 10px 0;
+            line-height: 1.1;
+            animation: textReveal 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        @keyframes textReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subtitle {
+            font-family: 'Parisienne', cursive;
+            font-size: 1.6rem;
+            color: var(--accent-pink);
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease forwards 0.5s;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Navegação com Botões mais Delicados */
+        .nav-tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding: 8px;
+            background: rgba(var(--primary-wine), 0.3);
+            border-radius: 18px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .tab-trigger {
+            background: none;
+            border: none;
+            color: var(--accent-pink);
+            padding: 10px 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease-out;
+            border-radius: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tab-trigger:hover:not(.active) {
+            color: var(--secondary-gold);
+            transform: translateY(-2px);
+        }
+
+        .tab-trigger.active {
+            color: var(--bg-dark);
+            background: var(--secondary-gold);
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(var(--secondary-gold), 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Conteúdo com Transição Aprimorada */
+        .tab-content {
+            display: none;
+            margin-top: 30px;
+            min-height: 150px;
+            padding: 15px;
+            animation: slideInContent 0.7s ease-out forwards;
+            position: relative;
+        }
+
+        @keyframes slideInContent {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active-content {
+            display: block;
+        }
+
+        .tab-content h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2rem;
+            color: var(--secondary-gold);
+            margin-bottom: 15px;
+        }
+        .tab-content p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        .tab-content ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+        .tab-content li {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-left: 3px solid var(--accent-pink);
+        }
+
+        /* Botões de Ação Femininos */
+        .action-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: var(--primary-wine);
+            border: 1px solid var(--primary-wine);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(var(--primary-wine), 0.4);
+        }
+
+        .action-btn:hover {
+            background: var(--secondary-gold);
+            border-color: var(--secondary-gold);
+            color: var(--bg-dark);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(var(--secondary-gold), 0.6);
+        }
+
+        .action-btn.light {
+            background: transparent;
+            border: 1px solid var(--accent-pink);
+            color: var(--accent-pink);
+        }
+        .action-btn.light:hover {
+            background: var(--accent-pink);
+            color: var(--bg-dark);
+        }
+
+        /* ✨ Ícones (simulados por enquanto) ✨ */
+        .icon-shoe::before { content: "👠"; margin-right: 5px; }
+        .icon-dress::before { content: "👗"; margin-right: 5px; }
+        .icon-gift::before { content: "🎁"; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="background-elements">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+    </div>
+
+    <main class="main-container">
+        <div class="corner-glow top-left"></div>
+        <div class="corner-glow bottom-right"></div>
+
+        <div class="header-section">
+            <p class="subtitle animate__animated animate__fadeInDown">O Prazer de Celebrar</p>
+            <h1 class="title animate__animated animate__fadeIn">Seu Nome</h1>
+            <p style="opacity: 0.8; font-size: 1.1rem; margin-top: 10px; animation: fadeIn 1s ease forwards 1s;">Te convida para um dia especial</p>
+        </div>
+
+        <div id="content-area">
+            <div id="info" class="tab-content active-content">
+                <h3>Detalhes do Evento</h3>
+                <p>Junte-se a nós para celebrar mais um capítulo da vida, em um dia cheio de alegria, boa companhia e momentos inesquecíveis.</p>
+                <p>
+                    <strong style="color: var(--secondary-gold);">Data:</strong> 15 de Outubro de 2024<br>
+                    <strong style="color: var(--secondary-gold);">Hora:</strong> A partir das 20:00h
+                </p>
+            </div>
+
+            <div id="presenca" class="tab-content">
+                <h3>Confirme Sua Presença</h3>
+                <p>Sua companhia é o presente mais valioso! Por favor, confirme até o dia **01 de Outubro**.</p>
+                <a href="https://wa.me/?text=Olá%2C%20confirmo%20minha%20presença%20no%20seu%20aniversário%21" target="_blank" class="action-btn">CONFIRMAR VIA WHATSAPP</a>
+            </div>
+
+            <div id="presentes" class="tab-content">
+                <h3>Guia de Tamanhos</h3>
+                <p>Seja com um abraço ou um mimo, ficaremos felizes! Se quiser presentear, aqui estão algumas referências:</p>
+                <ul>
+                    <li><span class="icon-shoe"></span> **Calçados:** Tamanho 37</li>
+                    <li><span class="icon-dress"></span> **Roupas:** Tamanho P / 38</li>
+                    <li><span class="icon-gift"></span> **Cores preferidas:** Tons terrosos, vinho, preto e nude.</li>
+                </ul>
+            </div>
+
+            <div id="endereco" class="tab-content">
+                <h3>Onde Nos Encontraremos?</h3>
+                <p>
+                    **Salão de Festas "Encanto Floral"**<br>
+                    Rua das Rosas, 789 - Bairro Nobre<br>
+                    Cidade, Estado
+                </p>
+                <a href="https://maps.app.goo.gl/exemplo" target="_blank" class="action-btn light">VER NO MAPA</a>
+            </div>
+        </div>
+
+        <nav class="nav-tabs">
+            <button class="tab-trigger active" onclick="showTab('info', this)">Detalhes</button>
+            <button class="tab-trigger" onclick="showTab('presenca', this)">RSVP</button>
+            <button class="tab-trigger" onclick="showTab('presentes', this)">Tamanhos</button>
+            <button class="tab-trigger" onclick="showTab('endereco', this)">Local</button>
+        </nav>
+    </main>
+
+    <script>
+        function showTab(id, btn) {
+            // Esconder todos os conteúdos
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => {
+                c.classList.remove('active-content');
+                c.style.animation = 'none'; // Reset animation
+                c.offsetHeight; // Trigger reflow
+                c.style.animation = null; // Reapply animation
+            });
+            
+            // Remover 'active' de todos os botões
+            const buttons = document.querySelectorAll('.tab-trigger');
+            buttons.forEach(b => b.classList.remove('active'));
+
+            // Mostrar o selecionado
+            document.getElementById(id).classList.add('active-content');
+            btn.classList.add('active');
+        }
+
+        // Animação inicial dos elementos do cabeçalho
+        document.addEventListener('DOMContentLoaded', () => {
+            const title = document.querySelector('.title');
+            const subtitle = document.querySelector('.subtitle');
+            title.style.animationDelay = '1s';
+            subtitle.style.animationDelay = '0.5s';
+        });
+    </script>
+</body>
+</html>
